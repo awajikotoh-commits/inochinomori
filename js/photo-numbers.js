@@ -8,6 +8,11 @@
     'font-family:"Zen Maru Gothic",sans-serif;letter-spacing:.05em}';
   document.head.appendChild(css);
 
+  // ページ番号：メニューの順（トップ=1、当院について=2、お産について=3、産後ケア・母乳外来=4、クラス・イベント=5）
+  var PAGES = ['index.html', 'about.html', 'birth.html', 'care.html', 'class.html'];
+  var file = location.pathname.split('/').pop() || 'index.html';
+  var pageNo = PAGES.indexOf(file) + 1 || 1;
+
   var spots = document.querySelectorAll('.hero-slide, .page-hero, main img, main .noimage');
   var shared = []; // 1つの枠に写真が何枚も並ぶ場合（ギャラリーなど）
   var n = 0;
@@ -21,7 +26,7 @@
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
     var b = document.createElement('span');
     b.className = 'photo-no';
-    b.textContent = '写真' + n;
+    b.textContent = '写真' + pageNo + '-' + n;
     host.appendChild(b);
     if (img && host.querySelectorAll('img').length > 1) shared.push([b, img]);
   });
