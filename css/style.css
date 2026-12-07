@@ -462,3 +462,11 @@ ul.check li::before {
 .m-touch { color: #f08c8c; }
 .m-yoga { color: #f0a030; }
 .m-seitai { color: #f07a1a; }
+
+/* プライバシーポリシー */
+.policy h2 { font-size: 1.15rem; margin: 40px 0 12px; padding-left: 12px; border-left: 4px solid var(--green, #7a9a6a); }
+.policy p, .policy li { line-height: 1.9; }
+.policy ul { padding-left: 1.4em; margin: 8px 0; list-style: disc; }
+.policy .policy-date { margin-top: 48px; text-align: right; }
+.form-privacy { font-size: 13px; line-height: 1.8; margin: 4px 0 12px; }
+.form-privacy a { text-decoration: underline; }
