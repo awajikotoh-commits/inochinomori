@@ -87,3 +87,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// メールアドレスを画面で組み立てる（ロボットに拾われにくくするため）
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.js-mail').forEach((a) => {
+    const u = a.getAttribute('data-u'), d = a.getAttribute('data-d');
+    a.href = 'mailto:' + u + '@' + d;
+    const t = a.querySelector('.js-mail-text') || a;
+    t.innerHTML = u + '<wbr>@' + d;
+  });
+});
